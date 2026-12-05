@@ -10,18 +10,20 @@
 ## Live Radar
 
 <!-- ROOK_BENCH_START -->
-_Awaiting first live execution. Run `node rook-bench.mjs --update-readme` or trigger `.github/workflows/rook-bench.yml` to populate real measured telemetry._
+_Last measured: **2026-12-05 19:03:07 UTC** · Vantage: **GitHub Actions (Linux/X64)** · Healthy: **8/8** · Timeout: **5000ms** · Samples: **2/endpoint**_
 
 | Category | Provider | Status | Latency (ms) min/avg | Live Detail |
 | --- | --- | --- | --- | --- |
-| AI | OpenRouter | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| AI | HuggingFace Hub | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| AI | GitHub API | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| Web3 | Base Mainnet | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| Web3 | Arbitrum One | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| Web3 | Polygon PoS (dRPC) | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| Web3 | Solana Mainnet | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
-| Web3 | TON Center v2 | _PENDING_ | — | Run `node rook-bench.mjs --update-readme` |
+| AI | OpenRouter | OK (200) | 21 / 43 (cold 64, warm 21) | 469 models (12 :free) |
+| AI | HuggingFace Hub | OK (200) | 84 / 97 (cold 110, warm 84) | Hub API OK (top: Qwen/Qwen4-35B-A3B) |
+| AI | GitHub API | OK (200) | 4.3 / 11 (cold 17, warm 4.3) | core 56/60 rem |
+| Web3 | Base Mainnet | OK (200) | 70 / 78 (cold 87, warm 70) | block #66,535,047 |
+| Web3 | Arbitrum One | OK (200) | 87 / 88 (cold 87, warm 89) | block #530,537,924 |
+| Web3 | Polygon PoS (dRPC) | OK (200) | 44 / 53 (cold 61, warm 44) | block #98,527,929 |
+| Web3 | Solana Mainnet | OK (200) | 40 / 130 (cold 221, warm 40) | health: ok |
+| Web3 | TON Center v2 | OK (200) | 183 / 353 (cold 523, warm 183) | masterchain seqno #109,905,789 |
+
+> _Note: Measurements reflect HTTP/JSON-RPC handshake + full response round-trip latency from the runner network (`cold` = sample #1, `warm` = sample #2), NOT LLM token generation speed or model quality._
 <!-- ROOK_BENCH_END -->
 
 ---
