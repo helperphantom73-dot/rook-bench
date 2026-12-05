@@ -1,0 +1,71 @@
+name: rook-bench
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rook-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    name: Probe & Daily Radar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Run offline self-tests and verify CLI contracts
+        run: |
+          node rook-bench.mjs --selftest
+          node rook-bench.mjs --help > /dev/null
+          node rook-bench.mjs --selftest --json | node -e '
+            import("node:fs").then(({ readFileSync }) => {
+              const data = JSON.parse(readFileSync(0, "utf8"));
+              if (!Array.isArray(data) || data.length !== 3) {
+                console.error("Expected JSON array of 3 self-test results");
+                process.exit(1);
+              }
+              const statuses = new Set(data.map((r) => r.status));
+              if (!statuses.has("OK (200)") || !statuses.has("HTTP 500") || !statuses.has("TIMEOUT")) {
+                console.error("Missing expected self-test status variants:", [...statuses]);
+                process.exit(1);
+              }
+              console.log("Verified --json array schema:", data.length, "entries");
+            });
+          '
+
+      - name: Run live probes and append to GitHub Step Summary
+        run: |
+          {
+            echo "## rook-bench Live Radar"
+            echo ""
+            node rook-bench.mjs --md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update README.md radar and commit if changed
+        run: |
+          sleep 2
+          node rook-bench.mjs --update-readme
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore(bench): update daily latency radar [skip ci]"
+            git push
+          else
+            echo "No README.md changes to commit."
+          fi
