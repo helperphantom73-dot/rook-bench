@@ -24,20 +24,20 @@ Reach AI engineers & Web3 builders checking public endpoint health and latency d
 ## Live Radar
 
 <!-- ROOK_BENCH_START -->
-*Last measured: **2026-12-05 19:03:07 UTC** · Vantage: **GitHub Actions (Linux/X64)** · Healthy: **8/8** · Timeout: **5000ms** · Samples: **2/endpoint***
+_Last measured: **2026-12-05 19:30:41 UTC** · Vantage: **GitHub Actions (Linux/X64)** · Healthy: **8/8** · Timeout: **5000ms** · Samples: **2/endpoint**_
 
 | Category | Provider | Status | Latency (ms) min/avg | Live Detail |
-| :--- | :--- | :--- | :--- | :--- |
-| AI | OpenRouter | OK (200) | 21 / 43 (cold 64, warm 21) | 469 models (12 :free) |
-| AI | HuggingFace Hub | OK (200) | 84 / 97 (cold 110, warm 84) | Hub API OK (top: Qwen/Qwen4-35B-A3B) |
-| AI | GitHub API | OK (200) | 4.3 / 11 (cold 17, warm 4.3) | core 56/60 rem |
-| Web3 | Base Mainnet | OK (200) | 70 / 78 (cold 87, warm 70) | block #66,535,047 |
-| Web3 | Arbitrum One | OK (200) | 87 / 88 (cold 87, warm 89) | block #530,537,924 |
-| Web3 | Polygon PoS (dRPC) | OK (200) | 44 / 53 (cold 61, warm 44) | block #98,527,926 |
-| Web3 | Solana Mainnet | OK (200) | 40 / 130 (cold 221, warm 40) | health: ok |
-| Web3 | TON Center v2 | OK (200) | 183 / 353 (cold 523, warm 183) | masterchain seqno #109,905,789 |
+| --- | --- | --- | --- | --- |
+| AI | OpenRouter | OK (200) | 39 / 43 (cold 48, warm 39) | 464 models (12 :free) |
+| AI | HuggingFace Hub | OK (200) | 32 / 36 (cold 40, warm 32) | Hub API OK (top: Qwen/Qwen4-35B-A3B) |
+| AI | GitHub API | OK (200) | 23 / 47 (cold 71, warm 23) | core 23/60 rem |
+| Web3 | Base Mainnet | OK (200) | 30 / 39 (cold 48, warm 30) | block #66,543,319 |
+| Web3 | Arbitrum One | OK (200) | 27 / 35 (cold 43, warm 27) | block #530,544,310 |
+| Web3 | Polygon PoS (dRPC) | OK (200) | 13 / 18 (cold 24, warm 13) | block #98,529,032 |
+| Web3 | Solana Mainnet | OK (200) | 18 / 41 (cold 64, warm 18) | health: ok |
+| Web3 | TON Center v2 | OK (200) | 151 / 185 (cold 218, warm 151) | masterchain seqno #109,909,915 |
 
-> *Note: Measurements reflect HTTP/JSON-RPC handshake + full response round-trip latency from the runner network (`cold` = sample #1, `warm` = sample #2), NOT LLM token generation speed or model quality.*
+> _Note: Measurements reflect HTTP/JSON-RPC handshake + full response round-trip latency from the runner network (`cold` = sample #1, `warm` = sample #2), NOT LLM token generation speed or model quality._
 <!-- ROOK_BENCH_END -->
 
 ---
