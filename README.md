@@ -24,18 +24,18 @@ Reach AI engineers & Web3 builders checking public endpoint health and latency d
 ## Live Radar
 
 <!-- ROOK_BENCH_START -->
-_Last measured: **2027-01-01 14:14:17 UTC** · Vantage: **GitHub Actions (Linux/X64)** · Healthy: **8/8** · Timeout: **5000ms** · Samples: **2/endpoint**_
+_Last measured: **2027-01-02 12:50:14 UTC** · Vantage: **GitHub Actions (Linux/X64)** · Healthy: **8/8** · Timeout: **5000ms** · Samples: **2/endpoint**_
 
 | Category | Provider | Status | Latency (ms) min/avg | Live Detail |
 | --- | --- | --- | --- | --- |
-| AI | OpenRouter | OK (200) | 25 / 45 (cold 66, warm 25) | 489 models (14 :free) |
-| AI | HuggingFace Hub | OK (200) | 16 / 25 (cold 34, warm 16) | Hub API OK (top: TelegramMessenger/TinyASR) |
-| AI | GitHub API | OK (200) | 7.8 / 21 (cold 34, warm 7.8) | core 59/60 rem |
-| Web3 | Base Mainnet | OK (200) | 22 / 28 (cold 35, warm 22) | block #78,112,401 |
-| Web3 | Arbitrum One | OK (200) | 25 / 33 (cold 41, warm 25) | block #538,671,029 |
-| Web3 | Polygon PoS (dRPC) | OK (200) | 15 / 25 (cold 34, warm 15) | block #100,071,542 |
-| Web3 | Solana Mainnet | OK (200) | 12 / 45 (cold 79, warm 12) | health: ok |
-| Web3 | TON Center v2 | OK (200) | 122 / 131 (cold 140, warm 122) | masterchain seqno #115,617,979 |
+| AI | OpenRouter | OK (200) | 23 / 34 (cold 46, warm 23) | 491 models (14 :free) |
+| AI | HuggingFace Hub | OK (200) | 12 / 17 (cold 22, warm 12) | Hub API OK (top: TelegramMessenger/TinyASR) |
+| AI | GitHub API | OK (200) | 4.2 / 11 (cold 18, warm 4.2) | core 59/60 rem |
+| Web3 | Base Mainnet | OK (200) | 14 / 18 (cold 22, warm 14) | block #78,519,186 |
+| Web3 | Arbitrum One | OK (200) | 28 / 31 (cold 34, warm 28) | block #538,949,893 |
+| Web3 | Polygon PoS (dRPC) | OK (200) | 14 / 18 (cold 22, warm 14) | block #100,125,781 |
+| Web3 | Solana Mainnet | OK (200) | 8.5 / 22 (cold 36, warm 8.5) | health: ok |
+| Web3 | TON Center v2 | OK (200) | 116 / 121 (cold 126, warm 116) | masterchain seqno #115,818,930 |
 
 > _Note: Measurements reflect HTTP/JSON-RPC handshake + full response round-trip latency from the runner network (`cold` = sample #1, `warm` = sample #2), NOT LLM token generation speed or model quality._
 <!-- ROOK_BENCH_END -->
